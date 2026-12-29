@@ -713,7 +713,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
 		// is available to the client here, but I guess it insists on doing this?
 		// why? why why why why why?
 		// hopefully we don't end up with any name collisions, but who knows!
-		if(format.startsWith('ptl') || format.startsWith('el') || format.startsWith('xyl') || format.startsWith('cl') || format.startsWith('yl')) {
+		if(format.startsWith('ptl') || format.startsWith('el') || format.startsWith('xyl') || format.startsWith('cl') || format.startsWith('yl') || format.startsWith('bw2l') || format.startsWith('hgssl')) {
 			this.dex = Dex.mod(originalFormat.slice(0, 4) + 'legacy')
 			this.formatType = 'legacy';
 
@@ -1537,6 +1537,8 @@ class BattleItemSearch extends BattleTypedSearch<'item'> {
 		//FIXME(will): horrible hacks because that's the showdown way apparently
 		} else if(this.formatType?.startsWith('ptl')) {
 			table = table['gen4legacy'];
+		} else if(this.formatType?.startsWith('xyl')) {
+			table = table['gen6legacy'];
 		} else if (this.dex.gen < 9) {
 			table = table[`gen${this.dex.gen}`];
 		}

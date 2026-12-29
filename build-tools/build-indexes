@@ -282,6 +282,7 @@ process.stdout.write("Building `data/teambuilder-tables.js`... ");
 		7.1,
 		5.1,
 		4.001, -4.001, //gen4legacy, gen4legacydoubles
+		6.001, -6.001, //gen6legacy...
 		3.1, 3.11,
 	];
 
@@ -1241,6 +1242,18 @@ process.stdout.write("Building `data/teambuilder-tables.js`... ");
 			BattleTeambuilderTable[tableId].learnsets[id] = {};
 			for(const moveid in G4LegacyLearnsets[id].learnset) {
 				BattleTeambuilderTable[tableId].learnsets[id][moveid] = '4';
+			}
+		}
+	}
+	const G6LegacyLearnsets = Dex.mod('gen6legacy').data.Learnsets;
+	for (const tableId of ['gen6legacy', 'gen6legacydoubles']) {
+		for (const id in G4LegacyLearnsets) {
+			const species = Dex.mod('gen6legacy').species.get(id);
+			if (species.isNonstandard && ['Unobtainable', 'CAP'].includes(species.isNonstandard)) continue;
+
+			BattleTeambuilderTable[tableId].learnsets[id] = {};
+			for(const moveid in G4LegacyLearnsets[id].learnset) {
+				BattleTeambuilderTable[tableId].learnsets[id][moveid] = '6';
 			}
 		}
 	}

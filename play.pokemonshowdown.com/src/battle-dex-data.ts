@@ -87,6 +87,8 @@ export class Format implements FormatData {
 			id.startsWith('gen2cl') ||
 			id.startsWith('gen3el') ||
 			id.startsWith('gen4ptl') ||
+			id.startsWith('gen4hgssl') ||
+			id.startsWith('gen5bw2l') ||
 			id.startsWith('gen6xyl');
 
 		this.isChampions = id.includes('champions');

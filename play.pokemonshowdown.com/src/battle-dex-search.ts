@@ -1537,6 +1537,8 @@ class BattleItemSearch extends BattleTypedSearch<'item'> {
 		//FIXME(will): horrible hacks because that's the showdown way apparently
 		} else if(this.formatType?.startsWith('ptl')) {
 			table = table['gen4legacy'];
+		} else if(this.formatType?.startsWith('hgssl')) {
+			table = table['gen4legacy'];
 		} else if(this.formatType?.startsWith('xyl')) {
 			table = table['gen6legacy'];
 		} else if (this.dex.gen < 9) {

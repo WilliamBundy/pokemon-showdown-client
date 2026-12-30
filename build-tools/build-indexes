@@ -1247,12 +1247,12 @@ process.stdout.write("Building `data/teambuilder-tables.js`... ");
 	}
 	const G6LegacyLearnsets = Dex.mod('gen6legacy').data.Learnsets;
 	for (const tableId of ['gen6legacy', 'gen6legacydoubles']) {
-		for (const id in G4LegacyLearnsets) {
+		for (const id in G6LegacyLearnsets) {
 			const species = Dex.mod('gen6legacy').species.get(id);
 			if (species.isNonstandard && ['Unobtainable', 'CAP'].includes(species.isNonstandard)) continue;
 
 			BattleTeambuilderTable[tableId].learnsets[id] = {};
-			for(const moveid in G4LegacyLearnsets[id].learnset) {
+			for(const moveid in G6LegacyLearnsets[id].learnset) {
 				BattleTeambuilderTable[tableId].learnsets[id][moveid] = '6';
 			}
 		}

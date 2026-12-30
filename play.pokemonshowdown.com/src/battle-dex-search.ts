@@ -1538,10 +1538,8 @@ class BattleItemSearch extends BattleTypedSearch<'item'> {
 			table = table[`champions`];
 		} else if (this.formatType === 'natdexchampions') {
 			table = table[`natdexchampions`];
-		//FIXME(will): horrible hacks because that's the showdown way apparently
-		// actuall, I have no idea if this works given "formatType" is an enum?? 
-		// that shouldn't include these??? who knows
-		} else if(this.formatType == 'legacy') {
+		} else if(this.formatType?.includes('legacy')) {
+			console.log("BattleItemSearch: in a legacy format!")
 			if(this.dex.gen == 4) {
 				table = table['gen4legacy'];
 			} else if(this.dex.gen == 6) {
@@ -1550,6 +1548,7 @@ class BattleItemSearch extends BattleTypedSearch<'item'> {
 		} else if (this.dex.gen < 9) {
 			table = table[`gen${this.dex.gen}`];
 		}
+
 		if (!table.itemSet) {
 			table.itemSet = table.items.map((r: any) => {
 				if (typeof r === 'string') {

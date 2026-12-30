@@ -1945,6 +1945,8 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 		if (this.formatType?.includes('legacy')) {
 			if(gen === '4') {
 				lsetTable = lsetTable['gen4legacy'];
+			} else if(gen === '6') {
+				lsetTable = lsetTable['gen6legacy'];
 			} 
 		}
 		while (learnsetid) {

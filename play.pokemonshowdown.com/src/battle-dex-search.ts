@@ -934,6 +934,8 @@ abstract class BattleTypedSearch<T extends SearchType> {
 		if(this.formatType == 'legacy') {
 			if(this.dex.gen == 4) {
 				table = table['gen4legacy'];
+			} else if(this.dex.gen == 6) {
+				table = table['gen6legacy'];
 			}
 		}
 		if (speciesid in table.learnsets) return speciesid;
@@ -1213,6 +1215,8 @@ class BattlePokemonSearch extends BattleTypedSearch<'pokemon'> {
 			//FIXME(will): would there even be a point in trying to fix this?
 			if(this.dex.gen == '4') {
 				table = table['gen4legacy'];
+			} else if(this.dex.gen == '6') {
+				table = table['gen6legacy'];
 			}
 		}
 
@@ -1535,6 +1539,8 @@ class BattleItemSearch extends BattleTypedSearch<'item'> {
 		} else if (this.formatType === 'natdexchampions') {
 			table = table[`natdexchampions`];
 		//FIXME(will): horrible hacks because that's the showdown way apparently
+		// actuall, I have no idea if this works given "formatType" is an enum?? 
+		// that shouldn't include these??? who knows
 		} else if(this.formatType?.startsWith('ptl')) {
 			table = table['gen4legacy'];
 		} else if(this.formatType?.startsWith('hgssl')) {

@@ -1539,7 +1539,7 @@ class BattleItemSearch extends BattleTypedSearch<'item'> {
 		} else if (this.formatType === 'natdexchampions') {
 			table = table[`natdexchampions`];
 		} else if(this.formatType?.includes('legacy')) {
-			console.log("BattleItemSearch: in a legacy format!")
+			console.log("BattleItemSearch: in a legacy format!");
 			if(this.dex.gen == 4) {
 				table = table['gen4legacy'];
 			} else if(this.dex.gen == 6) {
